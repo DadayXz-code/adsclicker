@@ -38,6 +38,7 @@
   :root{ --bg:#0d120e; --surface:#161e17; --surface2:#1e2a20; --line:#2a3a2c; --text:#edf5ee; --muted:#9db3a1; --green:#2ecc71; --green-dark:#25b862; --green-soft:#143322; --gold-soft:#2e2408; --shadow:0 8px 28px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
+html{scroll-padding-bottom:110px}
 body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;min-height:44px;cursor:pointer}
 .mono{font-family:"JetBrains Mono",monospace}
@@ -49,7 +50,7 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 /* balance hero */
 .hero{background:#0f2e1a;color:#fff;border-radius:24px;padding:18px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .hero::after{content:"$";position:absolute;right:-10px;top:-28px;font-size:170px;font-weight:800;opacity:.07;line-height:1}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1;flex-wrap:wrap}
 .hero-label{font-size:13px;opacity:.85;font-weight:600}
 .hero-balance{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1;margin:6px 0 4px}
 .hero-sub{font-size:13px;opacity:.85}
@@ -150,7 +151,7 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
 
 /* bottom nav (mobile app feel) */
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
+.bottom-nav{position:static;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 @media(min-width:760px){.bottom-nav{display:none}}
 .nav-item{background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;border-radius:12px;padding:4px}
 .nav-item span:first-child{font-size:20px}
@@ -183,6 +184,76 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 @media(min-width:760px){.toast{bottom:24px}}
 .note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px;text-align:center}
 
+
+/* ===== FITUR BARU: Roda, Game, Referral, Peringkat ===== */
+.feature-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.feature-card h3{margin:0 0 6px;font-size:16px}
+.feature-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+.wheel-layout{display:grid;gap:16px;justify-items:center;margin-top:14px}
+@media(min-width:560px){.wheel-layout{grid-template-columns:260px 1fr;align-items:center;justify-items:stretch}}
+.wheel-stage{position:relative;width:250px;height:250px;margin:0 auto}
+.wheel-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;font-size:26px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.wheel{width:250px;height:250px;border-radius:50%;border:8px solid #0f2e1a;position:relative;transition:transform 4.2s cubic-bezier(.12,.8,.18,1);background:conic-gradient(#facc15 0deg 45deg,#149a4a 45deg 90deg,#fff 90deg 135deg,#f59e0b 135deg 180deg,#149a4a 180deg 225deg,#fef3c7 225deg 270deg,#dc2626 270deg 315deg,#fff 315deg 360deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 10px 24px rgba(0,0,0,.18)}
+.wheel-label{position:absolute;left:50%;top:50%;font-size:12px;font-weight:800;color:#122016;transform-origin:0 0;white-space:nowrap}
+.wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#0f2e1a;color:#fff;display:grid;place-items:center;font-size:22px;border:3px solid #fff;z-index:2}
+.wheel-info{text-align:center}
+@media(min-width:560px){.wheel-info{text-align:left}}
+.wheel-result{margin-top:10px;background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;line-height:1.5;min-height:44px}
+.prize-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+@media(min-width:560px){.prize-list{justify-content:flex-start}}
+.prize-chip{font-size:11px;font-weight:800;background:var(--green-soft);color:var(--green-dark);padding:5px 8px;border-radius:999px}
+@media(prefers-color-scheme:dark){.prize-chip{color:#7ee2a3}}
+/* Ketuk Koin */
+.coin-hud{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hud-box{flex:1;min-width:100px;background:var(--surface2);border-radius:12px;padding:10px;text-align:center}
+.hud-box b{display:block;font-size:18px;line-height:1}
+.hud-box span{font-size:11px;color:var(--muted);font-weight:700}
+.coin-arena{position:relative;height:270px;margin-top:12px;border-radius:16px;background:linear-gradient(180deg,#14532d,#0f2e1a);overflow:hidden;border:1px solid var(--line)}
+.coin-arena::after{content:"$ $ $";position:absolute;inset:auto 0 8px;text-align:center;color:rgba(255,255,255,.12);font-weight:800;letter-spacing:12px;font-size:22px;pointer-events:none}
+.coin-idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:20px;z-index:2}
+.coin-idle b{font-size:17px;display:block;margin-bottom:6px}
+.coin-idle p{color:rgba(255,255,255,.85);font-size:13px;max-width:300px}
+.coin-btn{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid #b45309;background:radial-gradient(circle at 35% 30%,#fef08a,#facc15 55%,#eab308);font-size:24px;display:grid;place-items:center;z-index:3;min-height:56px;padding:0;box-shadow:0 6px 14px rgba(0,0,0,.35);animation:coinpop .18s ease}
+.coin-btn.gold{background:radial-gradient(circle at 35% 30%,#fff7ed,#fb923c 55%,#ea580c);border-color:#7c2d12;color:#fff}
+@keyframes coinpop{from{transform:scale(.5)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.wheel{transition:none}.coin-btn{animation:none}}
+/* Referral */
+.ref-code-box{display:flex;gap:8px;align-items:stretch;margin-top:12px;flex-wrap:wrap}
+.ref-code{flex:1;min-width:160px;background:var(--surface2);border:1.5px dashed var(--green);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;letter-spacing:.08em;padding:10px}
+.ref-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ref-stat{background:var(--surface2);border-radius:12px;padding:10px 6px;text-align:center}
+.ref-stat b{display:block;font-size:17px}
+.ref-stat span{font-size:11px;color:var(--muted);font-weight:700;line-height:1.3;display:block;margin-top:3px}
+.ref-friend{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.ref-friend:last-child{border-bottom:0}
+.ref-bar{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:6px}
+.ref-bar i{display:block;height:100%;background:var(--green)}
+.copy-ok{color:var(--green-dark);font-weight:800}
+/* Leaderboard */
+.board{overflow:hidden}
+.board-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.board-row:last-child{border-bottom:0}
+.board-row.me{background:var(--green-soft)}
+.rank{width:30px;height:30px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.rank.top{background:#facc15;color:#422006}
+.board-name{font-weight:700}
+.board-sub{color:var(--muted);font-size:12px}
+.board-amt{margin-left:auto;font-weight:800;color:var(--green-dark);white-space:nowrap}
+@media(prefers-color-scheme:dark){.board-amt{color:#4ade80}}
+/* Achievements */
+.ach-grid{display:grid;gap:10px}
+@media(min-width:700px){.ach-grid{grid-template-columns:1fr 1fr}}
+.ach{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;align-items:flex-start}
+.ach-badge{width:48px;height:48px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:24px;flex-shrink:0;filter:grayscale(1);opacity:.55}
+.ach.unlocked .ach-badge{filter:none;opacity:1;background:var(--gold-soft)}
+.ach h4{margin:0;font-size:14px}
+.ach p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+.ach .ach-reward{font-weight:800;color:var(--green-dark);font-size:12px;margin-top:6px}
+@media(prefers-color-scheme:dark){.ach .ach-reward{color:#4ade80}}
+.ach-prog{height:7px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:8px}
+.ach-prog i{display:block;height:100%;background:var(--green)}
+.ach-status{font-size:11px;font-weight:800;margin-top:6px}
+.ach.unlocked .ach-status{color:var(--green-dark)}
 
 /* widget */
 .widget-view{display:none}
@@ -218,7 +289,7 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
         <div class="hero-balance mono" id="balance">$0.00</div>
         <div class="hero-sub">≈ <span id="balanceIdr">Rp0</span> • Siap ditarik mulai $5.00</div>
       </div>
-      <div class="badge-live"><span class="dot"></span> <span id="badgeText">ADSGRAM • Menunggu moderasi</span></div>
+      <div class="badge-live"><span class="dot"></span> <span id="badgeText">ADSGRAM • Ditolak — Iklan contoh</span></div>
     </div>
     <div class="progress-wrap">
       <div class="progress-meta"><span>Menuju penarikan pertama</span><span id="withdrawPct">0%</span></div>
@@ -253,6 +324,81 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
   <!-- MISI -->
   <div class="section-head"><div><h2>Misi harian</h2><p>Selesaikan misi untuk dollar ekstra.</p></div><span class="pill" id="missionPill">0/4 selesai</span></div>
   <section class="missions" id="missions"></section>
+
+  <!-- RODA KEBERUNTUNGAN -->
+  <div class="section-head" id="gamesHead"><div><h2>Main &amp; menang tanpa iklan</h2><p>Roda keberuntungan dan game koin — cara lain mengumpulkan dollar selain menonton iklan.</p></div><span class="pill" id="spinPill">Putaran gratis: 3</span></div>
+  <section class="feature-card" id="wheelCard">
+    <h3>🎡 Roda Keberuntungan</h3>
+    <p>Putaran gratis <b>3x per hari</b>. Setiap putaran berhenti di satu hadiah dan dollarnya langsung masuk ke saldo yang sama — bisa digabung dengan hasil iklan untuk penarikan (biaya admin tetap 10%).</p>
+    <div class="wheel-layout">
+      <div class="wheel-stage">
+        <div class="wheel-pointer">▼</div>
+        <div class="wheel" id="wheel"><div class="wheel-hub">🎡</div></div>
+      </div>
+      <div class="wheel-info">
+        <button class="btn btn-green" id="btnSpin" style="min-width:190px">🎡 Putar Gratis (<span id="spinLeft">3</span> tersisa)</button>
+        <div class="wheel-result" id="wheelResult">Belum diputar hari ini. Hadiah terbesar di roda: <b>$0.10</b> — semoga beruntung!</div>
+        <div class="prize-list"><span class="prize-chip">$0.10</span><span class="prize-chip">$0.05</span><span class="prize-chip">$0.03</span><span class="prize-chip">$0.02</span><span class="prize-chip">$0.01 ×2</span><span class="prize-chip">Zonk ×2</span></div>
+        <p style="margin-top:10px">Total dari roda: <b class="mono" id="wheelTotal">$0.00</b> • Putaran menang: <b id="wheelWins">0</b> — menang 5 putaran membuka pencapaian khusus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KETUK KOIN -->
+  <section class="feature-card" id="coinCard" style="margin-top:12px">
+    <h3>🪙 Ketuk Koin — mini-game 30 detik</h3>
+    <p>Tekan <b>Mulai Main</b>, lalu ketuk koin yang muncul sebelum hilang. Koin biasa bernilai <b>$0.005</b>, koin oranye langka bernilai <b>$0.01</b>. Hasil akhir langsung masuk ke saldo saat waktu habis. Game ini tidak mengurangi kuota iklan harianmu.</p>
+    <div class="coin-hud">
+      <div class="hud-box"><b class="mono" id="coinTime">30</b><span>Detik tersisa</span></div>
+      <div class="hud-box"><b id="coinScore">0</b><span>Koin diketuk</span></div>
+      <div class="hud-box"><b class="mono" id="coinEarn">$0.000</b><span>Dapat di game ini</span></div>
+      <div class="hud-box"><b id="coinBest">0</b><span>Skor terbaikmu</span></div>
+    </div>
+    <div class="coin-arena" id="coinArena">
+      <div class="coin-idle" id="coinIdle"><div><b>Siap berburu koin?</b><p>Koin muncul di tempat acak selama 30 detik. Makin cepat diketuk, makin banyak yang bisa kamu kumpulkan.</p><button class="btn btn-green" id="btnCoinStart">▶ Mulai Main</button></div></div>
+    </div>
+    <div class="wheel-result" id="coinResult" style="margin-top:12px">Belum pernah main sesi ini. Rekor terbaik dan total koinmu tercatat di pencapaian di bawah.</div>
+  </section>
+
+  <!-- REFERRAL -->
+  <div class="section-head"><div><h2>Ajak teman, dapat bonus</h2><p>Bonus referral masuk ke saldo yang sama dan ikut aturan penarikan yang sama.</p></div><span class="pill">Bonus $0.05</span></div>
+  <section class="feature-card" id="refCard">
+    <h3>👥 Program Referral</h3>
+    <p>Bagikan kode unikmu. Saat teman yang kamu undang <b>pertama kali menonton 3 iklan</b>, kamu dapat <b>$0.05</b> dan temanmu juga dapat <b>$0.05</b>. Satu teman yang memenuhi syarat = satu bonus untukmu. Halaman ini berjalan tanpa server, jadi kedatangan teman belum bisa dilacak dari perangkat lain — di sini alurnya dijalankan sebagai <b>simulasi</b> (tombol di bawah), dan bonus dari simulasi tetap masuk ke saldo halaman ini.</p>
+    <div class="ref-code-box">
+      <div class="ref-code mono" id="refCode">AC-······</div>
+      <button class="btn btn-green" id="btnCopyRef">📋 Salin Kode</button>
+      <button class="btn btn-outline" id="btnCopyLink">🔗 Salin Tautan Undangan</button>
+    </div>
+    <p id="copyMsg" style="margin-top:8px;min-height:18px"></p>
+    <div class="ref-stats">
+      <div class="ref-stat"><b id="refJoined">0</b><span>Teman bergabung (simulasi)</span></div>
+      <div class="ref-stat"><b id="refQualified">0</b><span>Sudah tonton 3 iklan (simulasi)</span></div>
+      <div class="ref-stat"><b class="mono" id="refEarned">$0.00</b><span>Bonus referralmu (simulasi)</span></div>
+    </div>
+    <div style="margin-top:14px">
+      <b style="font-size:13px">Perkembangan teman undanganmu</b>
+      <div id="refFriends"><p style="margin-top:8px">Belum ada teman yang bergabung lewat kodemu. Pakai tombol simulasi di bawah untuk melihat cara bonusnya bekerja di halaman ini.</p></div>
+      <button class="btn btn-outline" id="btnSimFriend" style="margin-top:10px">👋 Simulasikan Teman Bergabung</button>
+      <p style="margin-top:8px">Simulasi menjalankan alur aslinya di halaman ini: teman bergabung, lalu kemajuannya bertambah setiap kamu menyelesaikan 1 iklan — begitu ia mencapai 3 iklan, bonus $0.05 langsung masuk ke saldomu dan tercatat di riwayat.</p>
+    </div>
+    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+      <b style="font-size:13px">Kamu diundang teman? Masukkan kodenya di sini</b>
+      <div class="ref-code-box">
+        <input class="wd-input mono" id="refInput" type="text" placeholder="Contoh: AC-K7M2PX" autocomplete="off" style="flex:1;min-width:160px;text-transform:uppercase">
+        <button class="btn btn-green" id="btnApplyRef">Pakai Kode</button>
+      </div>
+      <p id="refApplyMsg" style="margin-top:8px">Kalau kodemu aktif, bonus $0.05 untukmu cair otomatis setelah kamu menonton 3 iklan pertamamu. Kemajuanmu: <b id="refSelfProg">0 / 3 iklan</b></p>
+    </div>
+  </section>
+
+  <!-- PERINGKAT & PENCAPAIAN -->
+  <div class="section-head"><div><h2>Peringkat &amp; pencapaian</h2><p>Contoh papan peringkat mingguan — baris milikmu dihitung dari penghasilanmu sendiri, termasuk hasil roda, game koin, dan referral.</p></div><span class="pill" id="achPill">0/5 lencana</span></div>
+  <section class="missions board" id="boardCard" style="margin-bottom:12px">
+    <div style="padding:14px 16px 4px"><b style="font-size:14px">🏆 Papan Peringkat Mingguan — Contoh</b><p style="margin:4px 0 8px">Lima nama lain di papan ini adalah <b>contoh tampilan</b> dengan angka contoh. Baris <b>“Kamu”</b> dihitung langsung dari penghasilanmu minggu ini (<b class="mono" id="boardMine">$0.00</b>) dan bergerak naik seiring kamu mengumpulkan dari iklan, roda, dan Ketuk Koin.</p></div>
+    <div id="boardList"></div>
+  </section>
+  <section class="ach-grid" id="achList"></section>
 
   <!-- LEVEL & TARIK -->
   <div class="section-head"><div><h2>Level &amp; penarikan</h2></div></div>
@@ -293,13 +439,14 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
   <div class="section-head"><div><h2>Riwayat penghasilan</h2><p>Semua hadiah yang sudah kamu kumpulkan.</p></div></div>
   <section class="history" id="history"><div class="empty">Belum ada penghasilan. Tonton iklan pertamamu di atas 👆</div></section>
 
-  <p class="note">Iklan asli dari Adsgram untuk Iklan Standar dan Premium masih menunggu persetujuan moderasi, jadi belum tayang. Untuk sementara, yang tampil adalah pemutar contoh 30 detik berlabel CONTOH — hadiah masuk setelah contohnya selesai ditonton, supaya tetap bisa dimainkan sambil menunggu persetujuan. Saldo dollar di halaman ini berlaku selama halaman dibuka.</p>
+  <p class="note">Selain iklan, halaman ini punya fungsi penuh lain: Roda Keberuntungan 3x sehari, mini-game Ketuk Koin 30 detik, program referral berkode unik, papan peringkat mingguan, dan pencapaian berlencana — semuanya benar-benar bisa dimainkan dan hadiahnya masuk ke saldo yang sama. Iklan asli dari Adsgram untuk Iklan Standar dan Premium ditolak moderasi Adsgram — alasannya, aplikasi ini dinilai tidak punya fungsi selain menampilkan iklan — jadi iklan aslinya tidak tayang. Yang tampil adalah pemutar contoh 30 detik berlabel CONTOH, dan hadiah masuk setelah contohnya selesai ditonton supaya tetap bisa dimainkan. Saldo dollar di halaman ini berlaku selama halaman dibuka.</p>
 </main>
 
 <nav class="bottom-nav">
   <button class="nav-item active"><span>🏠</span>Beranda</button>
   <button class="nav-item" onclick="document.getElementById('adsList').scrollIntoView({behavior:'smooth'})"><span>▶️</span>Iklan</button>
-  <button class="nav-item" onclick="document.getElementById('missions').scrollIntoView({behavior:'smooth'})"><span>🎯</span>Misi</button>
+  <button class="nav-item" onclick="document.getElementById('gamesHead').scrollIntoView({behavior:'smooth'})"><span>🎡</span>Game</button>
+  <button class="nav-item" onclick="document.getElementById('refCard').scrollIntoView({behavior:'smooth'})"><span>👥</span>Teman</button>
   <button class="nav-item" onclick="document.getElementById('withdrawCard').scrollIntoView({behavior:'smooth'})"><span>💸</span>Tarik</button>
 </nav>
 </div>
@@ -330,8 +477,8 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
 <script>
 (function(){
   var ADS = [
-    {id:'standar', blockId:'62384', emoji:'🛵', thumb:'t-green', brand:'GOJEK-STYLE • CONTOH', headline:'Ojek kilat, sampai dalam 10 menit!', sub:'Pesan sekarang, ongkir gratis untuk pengguna baru.', title:'Iklan Standar', desc:'Menunggu moderasi Adsgram — sementara tampil contoh 30 detik.', reward:0.02, secs:30, dur:'30 dtk', stock:20},
-    {id:'premium', blockId:'62385', emoji:'📱', thumb:'t-amber', brand:'GADGET • CONTOH', headline:'HP baru, cicilan 0% selama 12 bulan!', sub:'Layar jernih, baterai awet seharian, garansi resmi 2 tahun.', title:'Iklan Premium', desc:'Menunggu moderasi Adsgram — sementara tampil contoh 30 detik, bayaran lebih besar.', reward:0.06, secs:30, dur:'30 dtk', stock:8},
+    {id:'standar', blockId:'62384', emoji:'🛵', thumb:'t-green', brand:'GOJEK-STYLE • CONTOH', headline:'Ojek kilat, sampai dalam 10 menit!', sub:'Pesan sekarang, ongkir gratis untuk pengguna baru.', title:'Iklan Standar', desc:'Iklan asli Adsgram ditolak moderasi dan tidak tayang — yang tampil contoh 30 detik.', reward:0.02, secs:30, dur:'30 dtk', stock:20},
+    {id:'premium', blockId:'62385', emoji:'📱', thumb:'t-amber', brand:'GADGET • CONTOH', headline:'HP baru, cicilan 0% selama 12 bulan!', sub:'Layar jernih, baterai awet seharian, garansi resmi 2 tahun.', title:'Iklan Premium', desc:'Iklan asli Adsgram ditolak moderasi dan tidak tayang — yang tampil contoh 30 detik, bayaran lebih besar.', reward:0.06, secs:30, dur:'30 dtk', stock:8},
     {id:'game', emoji:'🎮', thumb:'t-violet', brand:'GAME • CONTOH', headline:'Naik level lebih cepat di Arena Legends!', sub:'Main gratis, kumpulkan koin, dan tantang temanmu.', title:'Iklan Game', desc:'Trailer game populer minggu ini.', reward:0.04, secs:30, dur:'30 dtk', stock:15},
     {id:'makanan', emoji:'🍔', thumb:'t-rose', brand:'KULINER • CONTOH', headline:'Burger dobel keju cuma Rp19 ribu!', sub:'Berlaku hari ini di semua gerai terdekat dari lokasimu.', title:'Iklan Makanan', desc:'Promo kuliner dari restoran mitra.', reward:0.01, secs:30, dur:'30 dtk', stock:25},
     {id:'belanja', emoji:'🛍️', thumb:'t-blue', brand:'MARKETPLACE • CONTOH', headline:'Flash sale — diskon besar-besaran!', sub:'Gratis ongkir tanpa minimum belanja, cuma hari ini.', title:'Iklan Belanja', desc:'Promo marketplace terbesar bulan ini.', reward:0.03, secs:30, dur:'30 dtk', stock:12},
@@ -344,7 +491,32 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
     {id:'m4', title:'Kumpulkan $0.10 hari ini', desc:'Dari semua hadiah iklan', target:0.10, reward:0.02, money:true}
   ];
 
-  var state = { balance:0, today:0, watched:0, quota:20, combo:0, bonusClaimed:false, method:'DANA', history:[], missionProg:{}, stocks:{} };
+  var WHEEL_PRIZES = [0.10, 0.01, 0.00, 0.05, 0.02, 0.00, 0.01, 0.03];
+  var ACHIEVEMENTS = [
+    {id:'ach20', icon:'📺', title:'Penonton Setia', desc:'Tonton 20 iklan', target:20, reward:0.10, metric:function(){ return state.watched; }, unit:'iklan'},
+    {id:'ach1d', icon:'💵', title:'Dollar Pertama', desc:'Kumpulkan total $1.00 dari semua sumber', target:1.00, reward:0.05, money:true, metric:function(){ return state.totalEarned; }, unit:''},
+    {id:'achwheel', icon:'🎡', title:'Raja Roda', desc:'Menang 5 putaran Roda Keberuntungan (hadiah di atas $0)', target:5, reward:0.05, metric:function(){ return state.wheelWins; }, unit:'putaran menang'},
+    {id:'achcoin', icon:'🪙', title:'Pemburu Koin', desc:'Ketuk total 100 koin di game Ketuk Koin', target:100, reward:0.05, metric:function(){ return state.coinTotal; }, unit:'koin'},
+    {id:'achref', icon:'👥', title:'Pengajak Ulung', desc:'1 teman undangan (simulasi) menonton 3 iklan pertamanya', target:1, reward:0.05, metric:function(){ return state.refQualified; }, unit:'teman'}
+  ];
+  var BOARD_OTHERS = [
+    {name:'RizkyPlays', sub:'Level 2 • Penonton setia', amt:1.84},
+    {name:'Sinta88', sub:'Level 2 • Raja roda', amt:1.42},
+    {name:'BudiKoin', sub:'Level 1 • Pemburu koin', amt:0.97},
+    {name:'DewiAds', sub:'Level 1 • Aktif minggu ini', amt:0.63},
+    {name:'AndiPro', sub:'Level 1 • Baru naik daun', amt:0.31}
+  ];
+  function genRefCode(){
+    var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out='';
+    for(var i=0;i<6;i++){ out += chars.charAt(Math.floor(Math.random()*chars.length)); }
+    return 'AC-'+out;
+  }
+
+  var state = { balance:0, today:0, totalEarned:0, watched:0, quota:20, combo:0, bonusClaimed:false, method:'DANA', history:[], missionProg:{}, stocks:{},
+    spinsLeft:3, spinning:false, wheelDeg:0, wheelWins:0, wheelTotal:0,
+    coinTotal:0, coinBest:0, coinPlaying:false,
+    refCode:genRefCode(), refFriends:[], refQualified:0, refEarnedTotal:0, refApplied:null, refSelfDone:false,
+    achUnlocked:{}, achCount:0 };
   ADS.forEach(function(a){ state.stocks[a.id]=a.stock; });
   MISSIONS.forEach(function(m){ state.missionProg[m.id]=0; });
 
@@ -381,6 +553,67 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
       return '<div class="mission'+(done?' done':'')+'"><div class="check">✓</div><div><div class="m-title">'+m.title+'</div><div class="m-desc">'+m.desc+' • <span class="m-prog">'+progText+'</span></div></div><div class="m-reward">+'+fmt(m.reward)+'</div></div>';
     }).join('');
     $('missionPill').textContent = doneCount + '/' + MISSIONS.length + ' selesai';
+  }
+
+  var fmt3 = function(n){ return '$' + n.toFixed(3); };
+
+  function renderFeatures(){
+    /* Roda */
+    if($('spinLeft')) $('spinLeft').textContent = state.spinsLeft;
+    if($('spinPill')) $('spinPill').textContent = 'Putaran gratis: ' + state.spinsLeft;
+    if($('btnSpin')){ $('btnSpin').disabled = state.spinsLeft<=0 || state.spinning; $('btnSpin').style.opacity = (state.spinsLeft<=0||state.spinning)?'.5':'1'; }
+    if($('wheelTotal')) $('wheelTotal').textContent = fmt(state.wheelTotal);
+    if($('wheelWins')) $('wheelWins').textContent = state.wheelWins;
+    /* Referral */
+    if($('refCode')) $('refCode').textContent = state.refCode;
+    if($('refJoined')) $('refJoined').textContent = state.refFriends.length;
+    if($('refQualified')) $('refQualified').textContent = state.refQualified;
+    if($('refEarned')) $('refEarned').textContent = fmt(state.refEarnedTotal);
+    if($('refSelfProg')) $('refSelfProg').textContent = Math.min(state.watched,3)+' / 3 iklan' + (state.refApplied ? (state.refSelfDone ? ' — bonus $0.05 sudah masuk ✓' : ' — kode '+state.refApplied+' aktif') : '');
+    if($('refFriends')){
+      if(state.refFriends.length===0){
+        $('refFriends').innerHTML = '<p style="margin-top:8px">Belum ada teman yang bergabung lewat kodemu. Pakai tombol simulasi di bawah untuk melihat cara bonusnya bekerja di halaman ini.</p>';
+      } else {
+        $('refFriends').innerHTML = state.refFriends.map(function(f){
+          var pctF = Math.min(100, f.watched/3*100);
+          return '<div class="ref-friend"><div style="flex:1;min-width:0"><b>'+f.name+'</b> <span style="color:var(--muted)">• '+f.watched+' / 3 iklan</span><div class="ref-bar"><i style="width:'+pctF+'%"></i></div></div><b>'+(f.qualified?'<span class="copy-ok">✓ Bonus $0.05 cair</span>':'Belum selesai')+'</b></div>';
+        }).join('');
+      }
+    }
+    /* Papan peringkat */
+    if($('boardMine')) $('boardMine').textContent = fmt(state.totalEarned);
+    if($('boardList')){
+      var rows = BOARD_OTHERS.map(function(o){ return {name:o.name, sub:o.sub, amt:o.amt, me:false}; });
+      rows.push({name:'Kamu', sub:'Level '+(state.watched>=10?2:1)+' • Penghasilanmu minggu ini', amt:state.totalEarned, me:true});
+      rows.sort(function(a,b){ return b.amt-a.amt; });
+      var medals=['🥇','🥈','🥉'];
+      $('boardList').innerHTML = rows.map(function(r,i){
+        return '<div class="board-row'+(r.me?' me':'')+'"><div class="rank'+(i<3?' top':'')+'">'+(medals[i]||(i+1))+'</div><div><div class="board-name">'+r.name+(r.me?' (kamu)':'')+'</div><div class="board-sub">'+r.sub+'</div></div><div class="board-amt mono">'+fmt(r.amt)+'</div></div>';
+      }).join('');
+    }
+    /* Pencapaian */
+    if($('achList')){
+      $('achList').innerHTML = ACHIEVEMENTS.map(function(a){
+        var val = a.metric();
+        var unlocked = !!state.achUnlocked[a.id];
+        var shown = a.money ? fmt(Math.min(val,a.target))+' / '+fmt(a.target) : Math.min(val,a.target)+' / '+a.target+' '+a.unit;
+        var pctA = Math.min(100, a.target>0 ? val/a.target*100 : 0);
+        return '<div class="ach'+(unlocked?' unlocked':'')+'"><div class="ach-badge">'+a.icon+'</div><div style="flex:1;min-width:0"><h4>'+a.title+'</h4><p>'+a.desc+'</p><div class="ach-prog"><i style="width:'+pctA+'%"></i></div><div class="ach-status">'+(unlocked?'✓ Terbuka — bonus sudah masuk':'Kemajuan: '+shown)+'</div><div class="ach-reward">Bonus +'+fmt(a.reward)+' saat tercapai</div></div></div>';
+      }).join('');
+    }
+    if($('achPill')) $('achPill').textContent = state.achCount + '/' + ACHIEVEMENTS.length + ' lencana';
+    if($('coinBest')) $('coinBest').textContent = state.coinBest;
+  }
+
+  function checkAchievements(){
+    ACHIEVEMENTS.forEach(function(a){
+      if(state.achUnlocked[a.id]) return;
+      if(a.metric() >= a.target){
+        state.achUnlocked[a.id]=true; state.achCount++;
+        addEarning('🏅 Pencapaian: '+a.title, a.reward);
+        toast('🏅 Lencana "'+a.title+'" terbuka! Bonus +'+fmt(a.reward)+' masuk ke saldo');
+      }
+    });
   }
 
   function render(){
@@ -430,11 +663,11 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
         return '<div class="hist-item"><div>'+h.label+'<br><span>'+h.time+'</span></div><b class="mono">+'+fmt(h.amount)+'</b></div>';
       }).join('');
     }
-    renderAds(); renderMissions();
+    renderAds(); renderMissions(); renderFeatures();
   }
 
   function addEarning(label, amount){
-    state.balance += amount; state.today += amount;
+    state.balance += amount; state.today += amount; state.totalEarned += amount;
     var now = new Date();
     var time = now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) + ' WIB';
     state.history.unshift({label:label, amount:amount, time:'Hari ini • '+time});
@@ -464,15 +697,35 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
     }
     return adsgramCtl[blockId];
   }
-  if(typeof window.Adsgram === 'undefined'){ $('badgeText').textContent = 'MODE CADANGAN • Contoh'; }
+  if(typeof window.Adsgram === 'undefined'){ $('badgeText').textContent = 'ADSGRAM • Ditolak — Iklan contoh'; }
 
   function grantReward(ad){
     state.stocks[ad.id]--; state.quota--; state.watched++; state.combo++;
     addEarning('▶ '+ad.title, ad.reward);
     var comboBonus = false;
     if(state.combo % 5 === 0){ addEarning('⚡ Bonus kombo 5 iklan', 0.02); comboBonus = true; }
-    checkMissions(ad.id); render();
-    toast(comboBonus ? '⚡ Kombo! '+fmt(ad.reward)+' + bonus $0.02 masuk ke saldo' : '✅ +'+fmt(ad.reward)+' masuk ke saldo kamu!');
+    checkMissions(ad.id);
+    /* Referral: teman undangan maju 1 iklan tiap iklan yang kamu selesaikan (alur simulasi di halaman) */
+    state.refFriends.forEach(function(f){
+      if(f.qualified) return;
+      f.watched = Math.min(3, f.watched+1);
+      if(f.watched>=3){
+        f.qualified=true; state.refQualified++; state.refEarnedTotal += 0.05;
+        addEarning('👥 Bonus referral (simulasi) — '+f.name+' tonton 3 iklan', 0.05);
+        toast('👥 '+f.name+' sudah tonton 3 iklan! Bonus referral +$0.05 masuk — temanmu juga menerima $0.05.');
+      }
+    });
+    /* Referral: kamu yang diundang */
+    if(state.refApplied && !state.refSelfDone && state.watched>=3){
+      state.refSelfDone=true;
+      addEarning('👥 Bonus referral — kamu tonton 3 iklan pertama', 0.05);
+      toast('👥 Selamat! Bonus referral +$0.05 masuk untukmu — pengundangmu juga menerima $0.05.');
+      if($('refApplyMsg')) $('refApplyMsg').innerHTML = 'Kode <b>'+state.refApplied+'</b> aktif dan bonusmu sudah cair. Kemajuanmu: <b id="refSelfProg">3 / 3 iklan</b>';
+    }
+    checkAchievements();
+    render();
+    if(!comboBonus) toast('✅ +'+fmt(ad.reward)+' masuk ke saldo kamu!');
+    else toast('⚡ Kombo! '+fmt(ad.reward)+' + bonus $0.02 masuk ke saldo');
   }
 
   function watchAd(id, btn){
@@ -537,10 +790,138 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
     currentAd=null;
   });
 
+  /* ===== Roda Keberuntungan ===== */
+  (function buildWheelLabels(){
+    var wheel = $('wheel'); if(!wheel) return;
+    WHEEL_PRIZES.forEach(function(p,i){
+      var s=document.createElement('span'); s.className='wheel-label';
+      s.textContent = p>0 ? fmt(p) : 'Zonk';
+      s.style.transform = 'translate(-50%,-50%) rotate('+(i*45+22.5)+'deg) translateY(-88px)';
+      wheel.appendChild(s);
+    });
+  })();
+  $('btnSpin').addEventListener('click', function(){
+    if(state.spinning) return;
+    if(state.spinsLeft<=0){ toast('Putaran gratis hari ini sudah habis (3x). Datang lagi besok ya!'); return; }
+    state.spinning=true; state.spinsLeft--;
+    var idx = Math.floor(Math.random()*WHEEL_PRIZES.length);
+    var prize = WHEEL_PRIZES[idx];
+    /* Putar supaya segmen idx berhenti di penunjuk atas */
+    var target = 360 - (idx*45+22.5);
+    state.wheelDeg += 360*5 + ((target - (state.wheelDeg % 360)) + 360) % 360;
+    $('wheel').style.transform = 'rotate('+state.wheelDeg+'deg)';
+    $('wheelResult').textContent = '🎡 Roda berputar…';
+    renderFeatures();
+    setTimeout(function(){
+      state.spinning=false;
+      if(prize>0){
+        state.wheelWins++; state.wheelTotal += prize;
+        addEarning('🎡 Roda Keberuntungan', prize);
+        $('wheelResult').innerHTML = '🎉 Berhenti di <b>'+fmt(prize)+'</b>! Hadiah langsung masuk ke saldo. Sisa putaran gratis: <b>'+state.spinsLeft+'</b>';
+        toast('🎡 Menang '+fmt(prize)+' dari Roda Keberuntungan!');
+      } else {
+        $('wheelResult').innerHTML = '😅 Zonk — putaran ini belum beruntung. Sisa putaran gratis: <b>'+state.spinsLeft+'</b>'+(state.spinsLeft===0?' — putaran gratis diperbarui besok.':' — coba putar lagi!');
+        toast('Roda berhenti di Zonk. Belum beruntung kali ini.');
+      }
+      checkAchievements(); render();
+    }, 4400);
+  });
+
+  /* ===== Ketuk Koin ===== */
+  var coinTick=null, coinSpawnInt=null, coinLeft=30, coinSessionScore=0, coinSessionEarn=0;
+  function updateCoinHud(){
+    $('coinTime').textContent = coinLeft;
+    $('coinScore').textContent = coinSessionScore;
+    $('coinEarn').textContent = fmt3(coinSessionEarn);
+  }
+  function spawnCoin(){
+    var arena=$('coinArena'); if(!arena || !state.coinPlaying) return;
+    var gold = Math.random() < 0.15;
+    var c=document.createElement('button'); c.className='coin-btn'+(gold?' gold':''); c.type='button';
+    c.textContent = gold ? '★' : '¢'; c.setAttribute('aria-label','Ketuk koin');
+    var maxX = Math.max(10, arena.clientWidth-66), maxY = Math.max(10, arena.clientHeight-66);
+    c.style.left = (6+Math.random()*maxX)+'px'; c.style.top = (6+Math.random()*maxY)+'px';
+    var val = gold ? 0.01 : 0.005;
+    var killer = setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); }, 950);
+    c.addEventListener('click', function(){
+      clearTimeout(killer); if(c.parentNode) c.parentNode.removeChild(c);
+      coinSessionScore++; state.coinTotal++; coinSessionEarn += val;
+      if(coinSessionScore>state.coinBest) state.coinBest=coinSessionScore;
+      updateCoinHud(); renderFeatures();
+    });
+    arena.appendChild(c);
+  }
+  function endCoinGame(){
+    clearInterval(coinTick); clearInterval(coinSpawnInt);
+    state.coinPlaying=false;
+    document.querySelectorAll('#coinArena .coin-btn').forEach(function(c){ c.remove(); });
+    var earned = Math.round(coinSessionEarn*1000)/1000;
+    if(earned>0) addEarning('🪙 Ketuk Koin — '+coinSessionScore+' koin', earned);
+    $('coinResult').innerHTML = '🏁 Waktu habis! Skor akhir: <b>'+coinSessionScore+' koin</b> — kamu dapat <b>'+fmt3(earned)+'</b>'+(earned>0?' dan sudah masuk ke saldo.':'')+' Skor terbaikmu: <b>'+state.coinBest+' koin</b>. Total koin seumur sesi: <b>'+state.coinTotal+'</b> (target pencapaian: 100).';
+    $('coinIdle').style.display='grid';
+    $('coinIdle').innerHTML = '<div><b>🏁 Selesai! Skor: '+coinSessionScore+' koin</b><p>Kamu mengumpulkan '+fmt3(earned)+' di sesi ini. Main lagi untuk mengejar pencapaian 100 koin?</p><button class="btn btn-green" id="btnCoinStart2">▶ Main Lagi</button></div>';
+    var b2=$('btnCoinStart2'); if(b2) b2.addEventListener('click', startCoinGame);
+    toast('🪙 Game selesai! Skor '+coinSessionScore+' koin, +'+fmt3(earned)+' masuk ke saldo');
+    checkAchievements(); render();
+  }
+  function startCoinGame(){
+    if(state.coinPlaying) return;
+    state.coinPlaying=true; coinLeft=30; coinSessionScore=0; coinSessionEarn=0;
+    $('coinIdle').style.display='none';
+    $('coinResult').textContent = '🪙 Game berjalan! Ketuk koin secepat yang kamu bisa — koin oranye ★ bernilai lebih besar.';
+    updateCoinHud();
+    spawnCoin();
+    coinSpawnInt = setInterval(spawnCoin, 650);
+    coinTick = setInterval(function(){
+      coinLeft--; updateCoinHud();
+      if(coinLeft<=0) endCoinGame();
+    }, 1000);
+  }
+  $('btnCoinStart').addEventListener('click', startCoinGame);
+
+  /* ===== Referral ===== */
+  function copyText(text, okMsg){
+    function done(){ $('copyMsg').innerHTML = '<span class="copy-ok">'+okMsg+'</span>'; toast(okMsg); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ $('copyMsg').textContent='Salin manual ya: '+text; }
+      document.body.removeChild(ta);
+    }
+  }
+  $('btnCopyRef').addEventListener('click', function(){ copyText(state.refCode, '✓ Kode '+state.refCode+' tersalin! Bagikan ke temanmu.'); });
+  $('btnCopyLink').addEventListener('click', function(){
+    copyText('Gabung AdsClicker dan dapat bonus $0.05 setelah tonton 3 iklan pertama! Buka https://t.me/AdsClickerAppBot/adsclicker lalu masukkan kode referral saya: '+state.refCode, '✓ Tautan undangan + kode tersalin! Tinggal kirim ke temanmu.');
+  });
+  var FRIEND_NAMES=['Rani','Fajar','Putri','Eko','Maya','Dimas','Sari','Yoga'];
+  var friendIdx=0;
+  $('btnSimFriend').addEventListener('click', function(){
+    var name = FRIEND_NAMES[friendIdx % FRIEND_NAMES.length]; friendIdx++;
+    state.refFriends.push({name:name, watched:0, qualified:false});
+    render();
+    toast('👋 '+name+' bergabung lewat kode '+state.refCode+'! Kemajuannya bertambah tiap kamu menyelesaikan 1 iklan — di 3 iklan, bonus $0.05 cair untuk kalian berdua.');
+  });
+  $('btnApplyRef').addEventListener('click', function(){
+    var code = $('refInput').value.trim().toUpperCase();
+    if(state.refApplied){ $('refApplyMsg').textContent='Kamu sudah memakai kode '+state.refApplied+'. Satu akun hanya bisa memakai satu kode undangan.'; return; }
+    if(!/^AC-[A-Z0-9]{6}$/.test(code)){ $('refApplyMsg').textContent='Format kode belum benar — contohnya AC-K7M2PX (diawali AC-, lalu 6 huruf/angka).'; return; }
+    if(code===state.refCode){ $('refApplyMsg').textContent='Itu kode referral milikmu sendiri — pakai kode dari teman yang mengundangmu ya.'; return; }
+    state.refApplied=code;
+    $('refApplyMsg').innerHTML = '✓ Kode <b>'+code+'</b> aktif! Tonton 3 iklan pertamamu untuk mencairkan bonus $0.05 untukmu dan pengundangmu. Kemajuanmu: <b id="refSelfProg">'+Math.min(state.watched,3)+' / 3 iklan</b>';
+    if(state.watched>=3 && !state.refSelfDone){
+      state.refSelfDone=true; addEarning('👥 Bonus referral — kamu tonton 3 iklan pertama', 0.05);
+      toast('👥 Bonus referral +$0.05 langsung cair karena kamu sudah tonton 3 iklan!');
+    }
+    render();
+  });
+
   /* ===== Bonus & tarik ===== */
   $('btnBonus').addEventListener('click', function(){
     if(state.bonusClaimed){ toast('Bonus harian sudah diambil. Datang lagi besok ya!'); return; }
-    state.bonusClaimed=true; addEarning('🎁 Bonus harian', 0.01); render();
+    state.bonusClaimed=true; addEarning('🎁 Bonus harian', 0.01); checkAchievements(); render();
     toast('🎁 Bonus harian +$0.01 masuk ke saldo!');
     this.textContent='✅ Bonus Sudah Diambil';
   });
