@@ -289,7 +289,7 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
         <div class="hero-balance mono" id="balance">$0.00</div>
         <div class="hero-sub">≈ <span id="balanceIdr">Rp0</span> • Siap ditarik mulai $5.00</div>
       </div>
-      <div class="badge-live"><span class="dot"></span> <span id="badgeText">ADSGRAM • Ditolak — Iklan contoh</span></div>
+      <div class="badge-live"><span class="dot"></span> <span id="badgeText">ADSGRAM • Menunggu moderasi — Iklan contoh</span></div>
     </div>
     <div class="progress-wrap">
       <div class="progress-meta"><span>Menuju penarikan pertama</span><span id="withdrawPct">0%</span></div>
@@ -439,7 +439,7 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
   <div class="section-head"><div><h2>Riwayat penghasilan</h2><p>Semua hadiah yang sudah kamu kumpulkan.</p></div></div>
   <section class="history" id="history"><div class="empty">Belum ada penghasilan. Tonton iklan pertamamu di atas 👆</div></section>
 
-  <p class="note">Selain iklan, halaman ini punya fungsi penuh lain: Roda Keberuntungan 3x sehari, mini-game Ketuk Koin 30 detik, program referral berkode unik, papan peringkat mingguan, dan pencapaian berlencana — semuanya benar-benar bisa dimainkan dan hadiahnya masuk ke saldo yang sama. Iklan asli dari Adsgram untuk Iklan Standar dan Premium ditolak moderasi Adsgram — alasannya, aplikasi ini dinilai tidak punya fungsi selain menampilkan iklan — jadi iklan aslinya tidak tayang. Yang tampil adalah pemutar contoh 30 detik berlabel CONTOH, dan hadiah masuk setelah contohnya selesai ditonton supaya tetap bisa dimainkan. Saldo dollar di halaman ini berlaku selama halaman dibuka.</p>
+  <p class="note">Selain iklan, halaman ini punya fungsi penuh lain: Roda Keberuntungan 3x sehari, mini-game Ketuk Koin 30 detik, program referral berkode unik, papan peringkat mingguan, dan pencapaian berlencana — semuanya benar-benar bisa dimainkan dan hadiahnya masuk ke saldo yang sama. Pengajuan Adsgram sebelumnya untuk Iklan Standar dan Premium ditolak moderasi. Pengajuan baru (platform AdsClicker ID 58740, blok iklan baru) sekarang sedang menunggu moderasi Adsgram, jadi untuk sementara yang tampil adalah pemutar contoh 30 detik berlabel CONTOH, dan hadiah masuk setelah contohnya selesai ditonton supaya tetap bisa dimainkan. Saldo dollar di halaman ini berlaku selama halaman dibuka.</p>
 </main>
 
 <nav class="bottom-nav">
@@ -477,8 +477,8 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
 <script>
 (function(){
   var ADS = [
-    {id:'standar', blockId:'62384', emoji:'🛵', thumb:'t-green', brand:'GOJEK-STYLE • CONTOH', headline:'Ojek kilat, sampai dalam 10 menit!', sub:'Pesan sekarang, ongkir gratis untuk pengguna baru.', title:'Iklan Standar', desc:'Iklan asli Adsgram ditolak moderasi dan tidak tayang — yang tampil contoh 30 detik.', reward:0.02, secs:30, dur:'30 dtk', stock:20},
-    {id:'premium', blockId:'62385', emoji:'📱', thumb:'t-amber', brand:'GADGET • CONTOH', headline:'HP baru, cicilan 0% selama 12 bulan!', sub:'Layar jernih, baterai awet seharian, garansi resmi 2 tahun.', title:'Iklan Premium', desc:'Iklan asli Adsgram ditolak moderasi dan tidak tayang — yang tampil contoh 30 detik, bayaran lebih besar.', reward:0.06, secs:30, dur:'30 dtk', stock:8},
+    {id:'standar', blockId:'62404', emoji:'🛵', thumb:'t-green', brand:'GOJEK-STYLE • CONTOH', headline:'Ojek kilat, sampai dalam 10 menit!', sub:'Pesan sekarang, ongkir gratis untuk pengguna baru.', title:'Iklan Standar', desc:'Iklan asli Adsgram sedang menunggu moderasi — untuk sementara yang tampil contoh 30 detik.', reward:0.02, secs:30, dur:'30 dtk', stock:20},
+    {id:'premium', blockId:'62405', emoji:'📱', thumb:'t-amber', brand:'GADGET • CONTOH', headline:'HP baru, cicilan 0% selama 12 bulan!', sub:'Layar jernih, baterai awet seharian, garansi resmi 2 tahun.', title:'Iklan Premium', desc:'Iklan asli Adsgram sedang menunggu moderasi — untuk sementara yang tampil contoh 30 detik, bayaran lebih besar.', reward:0.06, secs:30, dur:'30 dtk', stock:8},
     {id:'game', emoji:'🎮', thumb:'t-violet', brand:'GAME • CONTOH', headline:'Naik level lebih cepat di Arena Legends!', sub:'Main gratis, kumpulkan koin, dan tantang temanmu.', title:'Iklan Game', desc:'Trailer game populer minggu ini.', reward:0.04, secs:30, dur:'30 dtk', stock:15},
     {id:'makanan', emoji:'🍔', thumb:'t-rose', brand:'KULINER • CONTOH', headline:'Burger dobel keju cuma Rp19 ribu!', sub:'Berlaku hari ini di semua gerai terdekat dari lokasimu.', title:'Iklan Makanan', desc:'Promo kuliner dari restoran mitra.', reward:0.01, secs:30, dur:'30 dtk', stock:25},
     {id:'belanja', emoji:'🛍️', thumb:'t-blue', brand:'MARKETPLACE • CONTOH', headline:'Flash sale — diskon besar-besaran!', sub:'Gratis ongkir tanpa minimum belanja, cuma hari ini.', title:'Iklan Belanja', desc:'Promo marketplace terbesar bulan ini.', reward:0.03, secs:30, dur:'30 dtk', stock:12},
@@ -697,7 +697,7 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
     }
     return adsgramCtl[blockId];
   }
-  if(typeof window.Adsgram === 'undefined'){ $('badgeText').textContent = 'ADSGRAM • Ditolak — Iklan contoh'; }
+  if(typeof window.Adsgram === 'undefined'){ $('badgeText').textContent = 'ADSGRAM • Menunggu moderasi — Iklan contoh'; }
 
   function grantReward(ad){
     state.stocks[ad.id]--; state.quota--; state.watched++; state.combo++;
