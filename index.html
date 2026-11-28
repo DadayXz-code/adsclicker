@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AdsClicker — Nonton Iklan Dibayar Dollar</title>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef2ec; --line:#dde5da;
+  --text:#122016; --muted:#5b6b5e; --green:#149a4a; --green-dark:#0e7a38; --green-soft:#e2f5e8;
+  --gold:#d99a06; --gold-soft:#fef3c7; --red:#dc2626;
+  --radius:18px; --shadow:0 8px 28px rgba(18,50,28,.09);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d120e; --surface:#161e17; --surface2:#1e2a20; --line:#2a3a2c; --text:#edf5ee; --muted:#9db3a1; --green:#2ecc71; --green-dark:#25b862; --green-soft:#143322; --gold-soft:#2e2408; --shadow:0 8px 28px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;min-height:44px;cursor:pointer}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* layout */
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 96px}
+@media(min-width:760px){.wrap{max-width:920px;padding:24px 24px 40px}}
+
+/* balance hero */
+.hero{background:#0f2e1a;color:#fff;border-radius:24px;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero::after{content:"$";position:absolute;right:-10px;top:-28px;font-size:170px;font-weight:800;opacity:.07;line-height:1}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.hero-label{font-size:13px;opacity:.85;font-weight:600}
+.hero-balance{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1;margin:6px 0 4px}
+.hero-sub{font-size:13px;opacity:.85}
+.badge-live{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.hero-actions{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:0 18px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-white{background:#fff;color:#0f2e1a}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:disabled{opacity:.45;cursor:not-allowed}
+.btn-outline{background:var(--surface);border:1.5px solid var(--line);color:var(--text)}
+.progress-wrap{margin-top:16px;position:relative;z-index:1}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;opacity:.9;margin-bottom:6px;font-weight:600}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:#facc15;border-radius:999px;transition:width .6s ease}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+.stat b{display:block;font-size:19px;line-height:1}
+.stat span{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-top:5px;line-height:1.3}
+
+/* sections */
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.section-head h2{font-size:18px;margin:0;letter-spacing:-.02em}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.pill{font-size:12px;font-weight:800;background:var(--green-soft);color:var(--green-dark);padding:6px 10px;border-radius:999px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.pill{color:#7ee2a3}}
+
+/* ad cards */
+.ads{display:grid;gap:12px}
+@media(min-width:700px){.ads{grid-template-columns:1fr 1fr}}
+.ad-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.thumb{width:64px;height:64px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;font-size:28px;position:relative;overflow:hidden}
+.thumb small{position:absolute;bottom:4px;right:5px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 5px;border-radius:6px;font-weight:700}
+.t-green{background:#dcfce7}.t-amber{background:#fef3c7}.t-blue{background:#dbeafe}.t-rose{background:#ffe4e6}.t-violet{background:#ede9fe}.t-teal{background:#ccfbf1}
+.ad-info{flex:1;min-width:0}
+.ad-info h3{margin:0;font-size:15px;line-height:1.3}
+.ad-info p{margin:4px 0 10px;color:var(--muted);font-size:13px;line-height:1.45}
+.ad-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reward{font-weight:800;color:var(--green-dark);font-size:16px}
+@media(prefers-color-scheme:dark){.reward{color:#4ade80}}
+.stock{font-size:12px;color:var(--muted);font-weight:600}
+.watch-btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:800;font-size:13px;min-height:40px}
+.watch-btn:disabled{background:var(--surface2);color:var(--muted);cursor:not-allowed}
+
+/* combo */
+.combo{background:var(--gold-soft);border:1px solid #fde68a;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;margin-top:14px}
+@media(prefers-color-scheme:dark){.combo{border-color:#574a12}}
+.combo-icon{font-size:26px}
+.combo b{font-size:14px}
+.combo p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+
+/* missions */
+.missions{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.mission{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.mission:last-child{border-bottom:0}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;flex-shrink:0;color:transparent;font-weight:900}
+.mission.done .check{background:var(--green);border-color:var(--green);color:#fff}
+.mission.done .m-title{color:var(--muted);text-decoration:line-through}
+.m-title{font-weight:700;font-size:14px}
+.m-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.m-reward{margin-left:auto;font-weight:800;font-size:13px;color:var(--green-dark);white-space:nowrap}
+@media(prefers-color-scheme:dark){.m-reward{color:#4ade80}}
+.m-prog{font-size:11px;color:var(--muted);font-weight:700}
+
+/* level + withdraw grid */
+.grid2{display:grid;gap:12px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+.level-bar{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:12px 0 8px}
+.level-fill{height:100%;background:var(--green);width:35%;transition:width .5s}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.method{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;text-align:center;font-weight:800;font-size:12px;min-height:52px}
+.method.active{border-color:var(--green);background:var(--green-soft)}
+
+/* history */
+.history{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.hist-item{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.hist-item:last-child{border-bottom:0}
+.hist-item span{color:var(--muted)}
+.hist-item b{color:var(--green-dark)}
+@media(prefers-color-scheme:dark){.hist-item b{color:#4ade80}}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+
+/* bottom nav (mobile app feel) */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
+@media(min-width:760px){.bottom-nav{display:none}}
+.nav-item{background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;border-radius:12px;padding:4px}
+.nav-item span:first-child{font-size:20px}
+.nav-item.active{color:var(--green-dark)}
+
+/* modal player */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;padding:16px;z-index:50}
+.overlay.open{display:grid}
+.player{background:#0b0f0c;color:#fff;width:100%;max-width:520px;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.player-screen{aspect-ratio:16/9;background:linear-gradient(135deg,#14532d,#166534 45%,#854d0e);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.player-screen::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);right:-70px;top:-80px}
+.ad-emoji{font-size:54px;position:relative;z-index:1}
+.ad-headline{font-size:22px;font-weight:800;margin:10px 0 4px;position:relative;z-index:1;line-height:1.25}
+.ad-sub{font-size:13px;opacity:.9;position:relative;z-index:1;max-width:340px;line-height:1.5}
+.ad-brand{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;z-index:2}
+.ad-timer{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;z-index:2}
+.player-body{padding:16px}
+.player-progress{height:8px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.player-progress i{display:block;height:100%;width:0;background:#facc15;transition:width .3s linear}
+.player-body p{font-size:13px;color:#cbd5e1;line-height:1.5;margin:10px 0 14px}
+.player-actions{display:flex;gap:10px}
+.player-actions button{flex:1;border-radius:999px;font-weight:800}
+.btn-claim{background:#22c55e;color:#06240f;border:0}
+.btn-claim:disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
+.btn-close{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+
+/* toast */
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:92px;background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:760px){.toast{bottom:24px}}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px;text-align:center}
+
+
+/* widget */
+.widget-view{display:none}
+html[data-hatch-view="widget"] .app-view{display:none}
+html[data-hatch-view="widget"] .widget-view{display:flex}
+.widget-view{height:100vh;flex-direction:column;justify-content:center;padding:16px;gap:6px;font-family:"Plus Jakarta Sans",sans-serif;color:var(--text)}
+.widget-view .w-label{font-size:12px;font-weight:700;color:var(--muted)}
+.widget-view .w-balance{font-size:34px;font-weight:800;line-height:1}
+.widget-view .w-row{font-size:13px;font-weight:600}
+html[data-hatch-size="small"] .widget-view .w-balance{font-size:28px}
+html[data-hatch-size="small"] .widget-view .w-extra{display:none}
+</style>
+</head>
+<body>
+
+<!-- WIDGET -->
+<section class="widget-view" aria-label="Ringkasan AdsClicker">
+  <div class="w-label">💵 Saldo AdsClicker</div>
+  <div class="w-balance mono" id="wBalance">$0.00</div>
+  <div class="w-row"><span id="wWatched">0</span> iklan ditonton hari ini</div>
+  <div class="w-row w-extra">Target tarik tunai: $5.00</div>
+</section>
+
+<!-- APP -->
+<div class="app-view">
+<main class="wrap">
+
+  <!-- SALDO -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-label">Saldo kamu</div>
+        <div class="hero-balance mono" id="balance">$0.00</div>
+        <div class="hero-sub">≈ <span id="balanceIdr">Rp0</span> • Siap ditarik mulai $5.00</div>
+      </div>
+      <div class="badge-live"><span class="dot"></span> DEMO • Simulasi</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span>Menuju penarikan pertama</span><span id="withdrawPct">0%</span></div>
+      <div class="bar"><div class="bar-fill" id="withdrawBar" style="width:0%"></div></div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-white" id="btnWithdrawTop">💸 Tarik Saldo</button>
+      <button class="btn btn-ghost" id="btnBonus">🎁 Bonus Harian</button>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="stats">
+    <div class="stat"><b class="mono" id="statToday">$0.00</b><span>Dapat hari ini</span></div>
+    <div class="stat"><b id="statWatched">0</b><span>Iklan ditonton</span></div>
+    <div class="stat"><b>🔥 <span id="statStreak">1</span> hari</b><span>Rangkaian aktif</span></div>
+  </section>
+
+  <!-- IKLAN -->
+  <div class="section-head">
+    <div><h2>Nonton iklan, dapat dollar</h2><p>Tonton sampai selesai, hadiah langsung masuk ke saldo.</p></div>
+    <span class="pill" id="quotaPill">Sisa kuota: 20</span>
+  </div>
+
+  <section class="ads" id="adsList"></section>
+
+  <div class="combo">
+    <div class="combo-icon">⚡</div>
+    <div><b>Kombo aktif: <span id="comboText">0/5 iklan</span></b><p>Tonton 5 iklan tanpa jeda panjang untuk bonus tambahan <b>+$0.02</b>. Kombo bertambah setiap iklan selesai ditonton.</p></div>
+  </div>
+
+  <!-- MISI -->
+  <div class="section-head"><div><h2>Misi harian</h2><p>Selesaikan misi untuk dollar ekstra.</p></div><span class="pill" id="missionPill">0/4 selesai</span></div>
+  <section class="missions" id="missions"></section>
+
+  <!-- LEVEL & TARIK -->
+  <div class="section-head"><div><h2>Level &amp; penarikan</h2></div></div>
+  <section class="grid2">
+    <article class="card">
+      <h3>⭐ Level <span id="levelNum">1</span> — Pemula</h3>
+      <p id="levelDesc">Tonton 10 iklan untuk naik ke Level 2 dan buka iklan bernilai lebih besar.</p>
+      <div class="level-bar"><div class="level-fill" id="levelFill"></div></div>
+      <p><b id="levelProg">0 / 10 iklan</b> menuju level berikutnya</p>
+    </article>
+    <article class="card" id="withdrawCard">
+      <h3>💸 Tarik saldo</h3>
+      <p>Minimum penarikan <b>$5.00</b>. Ada biaya admin <b>10%</b> dari jumlah yang ditarik. Pilih cara terima uangnya, lalu tekan tombol tarik.</p>
+      <div class="methods">
+        <button class="method active" data-method="DANA">DANA</button>
+        <button class="method" data-method="OVO">OVO</button>
+        <button class="method" data-method="PayPal">PayPal</button>
+      </div>
+      <button class="btn btn-green" id="btnWithdraw" style="width:100%;margin-top:12px">Tarik Sekarang</button>
+      <p id="withdrawHint" style="margin-top:10px">Kurang $5.00 lagi untuk bisa menarik.</p>
+    </article>
+  </section>
+
+  <!-- RIWAYAT -->
+  <div class="section-head"><div><h2>Riwayat penghasilan</h2><p>Semua hadiah yang sudah kamu kumpulkan.</p></div></div>
+  <section class="history" id="history"><div class="empty">Belum ada penghasilan. Tonton iklan pertamamu di atas 👆</div></section>
+
+  <p class="note">Ini versi contoh (demo) AdsClicker: iklan yang tampil adalah tampilan contoh dan saldo dollar di halaman ini hanya berlaku selama halaman dibuka, bukan uang sungguhan yang bisa dicairkan.</p>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active"><span>🏠</span>Beranda</button>
+  <button class="nav-item" onclick="document.getElementById('adsList').scrollIntoView({behavior:'smooth'})"><span>▶️</span>Iklan</button>
+  <button class="nav-item" onclick="document.getElementById('missions').scrollIntoView({behavior:'smooth'})"><span>🎯</span>Misi</button>
+  <button class="nav-item" onclick="document.getElementById('withdrawCard').scrollIntoView({behavior:'smooth'})"><span>💸</span>Tarik</button>
+</nav>
+</div>
+
+<!-- PLAYER IKLAN -->
+<div class="overlay" id="playerOverlay" role="dialog" aria-modal="true" aria-label="Pemutar iklan">
+  <div class="player">
+    <div class="player-screen">
+      <div class="ad-brand" id="adBrand">IKLAN • CONTOH</div>
+      <div class="ad-timer mono" id="adTimer">5</div>
+      <div class="ad-emoji" id="adEmoji">🛵</div>
+      <div class="ad-headline" id="adHeadline">Ojek kilat, sampai dalam 10 menit!</div>
+      <div class="ad-sub" id="adSub">Pesan sekarang, ongkir gratis untuk pengguna baru.</div>
+    </div>
+    <div class="player-body">
+      <div class="player-progress"><i id="adProgress"></i></div>
+      <p id="playerHint">Tonton sampai selesai ya — hadiah <b id="playerReward">$0.02</b> masuk otomatis setelah tombol ambil aktif.</p>
+      <div class="player-actions">
+        <button class="btn-close" id="btnClosePlayer">Tutup</button>
+        <button class="btn-claim" id="btnClaim" disabled>⏳ Tunggu…</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var ADS = [
+    {id:'standar', emoji:'🛵', thumb:'t-green', brand:'GOJEK-STYLE • CONTOH', headline:'Ojek kilat, sampai dalam 10 menit!', sub:'Pesan sekarang, ongkir gratis untuk pengguna baru.', title:'Iklan Standar', desc:'Video pendek dari pengiklan lokal.', reward:0.02, secs:30, dur:'30 dtk', stock:20},
+    {id:'premium', emoji:'📱', thumb:'t-amber', brand:'GADGET • CONTOH', headline:'HP baru, cicilan 0% selama 12 bulan!', sub:'Layar jernih, baterai awet seharian, garansi resmi 2 tahun.', title:'Iklan Premium', desc:'Bayaran lebih besar, stok terbatas tiap hari.', reward:0.06, secs:30, dur:'30 dtk', stock:8},
+    {id:'game', emoji:'🎮', thumb:'t-violet', brand:'GAME • CONTOH', headline:'Naik level lebih cepat di Arena Legends!', sub:'Main gratis, kumpulkan koin, dan tantang temanmu.', title:'Iklan Game', desc:'Trailer game populer minggu ini.', reward:0.04, secs:30, dur:'30 dtk', stock:15},
+    {id:'makanan', emoji:'🍔', thumb:'t-rose', brand:'KULINER • CONTOH', headline:'Burger dobel keju cuma Rp19 ribu!', sub:'Berlaku hari ini di semua gerai terdekat dari lokasimu.', title:'Iklan Makanan', desc:'Promo kuliner dari restoran mitra.', reward:0.01, secs:30, dur:'30 dtk', stock:25},
+    {id:'belanja', emoji:'🛍️', thumb:'t-blue', brand:'MARKETPLACE • CONTOH', headline:'Flash sale — diskon besar-besaran!', sub:'Gratis ongkir tanpa minimum belanja, cuma hari ini.', title:'Iklan Belanja', desc:'Promo marketplace terbesar bulan ini.', reward:0.03, secs:30, dur:'30 dtk', stock:12},
+    {id:'super', emoji:'💎', thumb:'t-teal', brand:'SUPER • CONTOH', headline:'Investasi mulai Rp10 ribu, aman & terdaftar!', sub:'Mulai nabung emas digital dari nominal kecil.', title:'Iklan Super', desc:'Bayaran tertinggi — hanya 3 slot per hari.', reward:0.10, secs:30, dur:'30 dtk', stock:3}
+  ];
+  var MISSIONS = [
+    {id:'m1', title:'Tonton 3 iklan', desc:'Iklan jenis apa pun', target:3, reward:0.01},
+    {id:'m2', title:'Tonton 1 Iklan Premium', desc:'Cari kartu bertanda Premium', target:1, reward:0.02, only:'premium'},
+    {id:'m3', title:'Tonton 8 iklan', desc:'Semangat, sedikit lagi!', target:8, reward:0.03},
+    {id:'m4', title:'Kumpulkan $0.10 hari ini', desc:'Dari semua hadiah iklan', target:0.10, reward:0.02, money:true}
+  ];
+
+  var state = { balance:0, today:0, watched:0, quota:20, combo:0, bonusClaimed:false, method:'DANA', history:[], missionProg:{}, stocks:{} };
+  ADS.forEach(function(a){ state.stocks[a.id]=a.stock; });
+  MISSIONS.forEach(function(m){ state.missionProg[m.id]=0; });
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return '$' + n.toFixed(2); };
+  var fmtIdr = function(n){ return 'Rp' + Math.round(n*15500).toLocaleString('id-ID'); };
+
+  function toast(msg){
+    var t=$('toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('show'); }, 2800);
+  }
+
+  function renderAds(){
+    $('adsList').innerHTML = ADS.map(function(a){
+      var left = state.stocks[a.id];
+      return '<article class="ad-card">'
+        + '<div class="thumb '+a.thumb+'">'+a.emoji+'<small>'+a.dur+'</small></div>'
+        + '<div class="ad-info"><h3>'+a.title+'</h3><p>'+a.desc+'</p>'
+        + '<div class="ad-meta"><div><div class="reward mono">+'+fmt(a.reward)+'</div><div class="stock">Sisa stok: '+left+'</div></div>'
+        + '<button class="watch-btn" data-watch="'+a.id+'" '+(left<=0||state.quota<=0?'disabled':'')+'>'+(left<=0?'Habis':'▶ Tonton')+'</button></div></div></article>';
+    }).join('');
+    document.querySelectorAll('[data-watch]').forEach(function(b){
+      b.addEventListener('click', function(){ openPlayer(b.getAttribute('data-watch')); });
+    });
+  }
+
+  function renderMissions(){
+    var doneCount=0;
+    $('missions').innerHTML = MISSIONS.map(function(m){
+      var prog = state.missionProg[m.id];
+      var done = prog >= m.target;
+      if(done) doneCount++;
+      var progText = m.money ? fmt(Math.min(prog,m.target))+' / '+fmt(m.target) : Math.min(prog,m.target)+' / '+m.target;
+      return '<div class="mission'+(done?' done':'')+'"><div class="check">✓</div><div><div class="m-title">'+m.title+'</div><div class="m-desc">'+m.desc+' • <span class="m-prog">'+progText+'</span></div></div><div class="m-reward">+'+fmt(m.reward)+'</div></div>';
+    }).join('');
+    $('missionPill').textContent = doneCount + '/' + MISSIONS.length + ' selesai';
+  }
+
+  function render(){
+    $('balance').textContent = fmt(state.balance);
+    $('balanceIdr').textContent = fmtIdr(state.balance);
+    $('statToday').textContent = fmt(state.today);
+    $('statWatched').textContent = state.watched;
+    $('comboText').textContent = (state.combo%5) + '/5 iklan';
+    var pct = Math.min(100, Math.round(state.balance/5*100));
+    $('withdrawBar').style.width = pct+'%';
+    $('withdrawPct').textContent = pct+'%';
+    var kurang = Math.max(0, 5-state.balance);
+    var fee = state.balance * 0.10;
+    var diterima = state.balance - fee;
+    $('withdrawHint').textContent = kurang>0 ? ('Kurang '+fmt(kurang)+' lagi untuk bisa menarik. Biaya admin 10% dipotong saat penarikan.') : ('Saldo cukup! Tarik '+fmt(state.balance)+' • Biaya admin 10%: -'+fmt(fee)+' • Kamu terima: '+fmt(diterima)+' ke '+state.method+'.');
+    $('btnWithdraw').disabled = kurang>0;
+    $('quotaPill').textContent = 'Sisa kuota: ' + state.quota;
+    var lvl = state.watched>=10?2:1;
+    $('levelNum').textContent = lvl;
+    $('levelDesc').textContent = lvl>=2 ? 'Kamu sudah Level 2 — iklan Super dan Premium terbuka penuh.' : 'Tonton 10 iklan untuk naik ke Level 2 dan buka iklan bernilai lebih besar.';
+    $('levelFill').style.width = Math.min(100, state.watched/10*100)+'%';
+    $('levelProg').textContent = Math.min(state.watched,10)+' / 10 iklan';
+    if($('wBalance')){ $('wBalance').textContent = fmt(state.balance); $('wWatched').textContent = state.watched; }
+    if(state.history.length===0){
+      $('history').innerHTML = '<div class="empty">Belum ada penghasilan. Tonton iklan pertamamu di atas 👆</div>';
+    } else {
+      $('history').innerHTML = state.history.slice(0,8).map(function(h){
+        return '<div class="hist-item"><div>'+h.label+'<br><span>'+h.time+'</span></div><b class="mono">+'+fmt(h.amount)+'</b></div>';
+      }).join('');
+    }
+    renderAds(); renderMissions();
+  }
+
+  function addEarning(label, amount){
+    state.balance += amount; state.today += amount;
+    var now = new Date();
+    var time = now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}) + ' WIB';
+    state.history.unshift({label:label, amount:amount, time:'Hari ini • '+time});
+  }
+
+  function checkMissions(adId){
+    MISSIONS.forEach(function(m){
+      if(state.missionProg[m.id] >= m.target) return;
+      var before = state.missionProg[m.id];
+      if(m.money){ state.missionProg[m.id] = state.today; }
+      else if(m.only){ if(adId===m.only) state.missionProg[m.id]++; }
+      else { state.missionProg[m.id]++; }
+      if(before < m.target && state.missionProg[m.id] >= m.target){
+        addEarning('🎯 Misi selesai: '+m.title, m.reward);
+        toast('🎯 Misi selesai! +'+fmt(m.reward)+' dari "'+m.title+'"');
+      }
+    });
+  }
+
+  /* ===== Player iklan ===== */
+  var currentAd=null, timerInt=null, remaining=0;
+  function openPlayer(id){
+    currentAd = ADS.find(function(a){ return a.id===id; });
+    if(!currentAd) return;
+    $('adBrand').textContent = currentAd.brand;
+    $('adEmoji').textContent = currentAd.emoji;
+    $('adHeadline').textContent = currentAd.headline;
+    $('adSub').textContent = currentAd.sub;
+    $('playerReward').textContent = fmt(currentAd.reward);
+    remaining = currentAd.secs;
+    $('adTimer').textContent = remaining;
+    $('adProgress').style.width = '0%';
+    var claim=$('btnClaim'); claim.disabled=true; claim.textContent='⏳ Tunggu…';
+    $('playerOverlay').classList.add('open');
+    clearInterval(timerInt);
+    var total = currentAd.secs, elapsed=0;
+    timerInt = setInterval(function(){
+      elapsed++; remaining--;
+      $('adProgress').style.width = Math.min(100, elapsed/total*100)+'%';
+      $('adTimer').textContent = Math.max(0, remaining);
+      if(elapsed>=total){
+        clearInterval(timerInt);
+        claim.disabled=false; claim.textContent='🎉 Ambil '+fmt(currentAd.reward);
+        $('adTimer').textContent='✓';
+      }
+    }, 1000);
+  }
+  function closePlayer(){ clearInterval(timerInt); $('playerOverlay').classList.remove('open'); }
+
+  $('btnClosePlayer').addEventListener('click', function(){
+    closePlayer();
+    toast('Iklan ditutup — hadiah tidak masuk. Tonton sampai selesai ya.');
+  });
+
+  $('btnClaim').addEventListener('click', function(){
+    if(!currentAd) return;
+    var ad = currentAd;
+    state.stocks[ad.id]--; state.quota--; state.watched++; state.combo++;
+    addEarning('▶ '+ad.title, ad.reward);
+    var comboBonus = false;
+    if(state.combo % 5 === 0){ addEarning('⚡ Bonus kombo 5 iklan', 0.02); comboBonus = true; }
+    closePlayer(); checkMissions(ad.id); render();
+    toast(comboBonus ? '⚡ Kombo! '+fmt(ad.reward)+' + bonus $0.02 masuk ke saldo' : '✅ +'+fmt(ad.reward)+' masuk ke saldo kamu!');
+    currentAd=null;
+  });
+
+  /* ===== Bonus & tarik ===== */
+  $('btnBonus').addEventListener('click', function(){
+    if(state.bonusClaimed){ toast('Bonus harian sudah diambil. Datang lagi besok ya!'); return; }
+    state.bonusClaimed=true; addEarning('🎁 Bonus harian', 0.01); render();
+    toast('🎁 Bonus harian +$0.01 masuk ke saldo!');
+    this.textContent='✅ Bonus Sudah Diambil';
+  });
+  document.querySelectorAll('.method').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.method').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active'); state.method=b.getAttribute('data-method'); render();
+    });
+  });
+  function doWithdraw(){
+    if(state.balance < 5){ toast('Saldo belum cukup — minimum penarikan $5.00. Kurang '+fmt(5-state.balance)+' lagi.'); return; }
+    var fee = state.balance * 0.10;
+    var diterima = state.balance - fee;
+    toast('✅ Penarikan '+fmt(state.balance)+' ke '+state.method+' dicatat. Biaya admin 10% ('+fmt(fee)+'), kamu terima '+fmt(diterima)+'. Ini demo, tidak ada uang sungguhan yang dikirim.');
+  }
+  $('btnWithdraw').addEventListener('click', doWithdraw);
+  $('btnWithdrawTop').addEventListener('click', function(){
+    document.getElementById('withdrawCard').scrollIntoView({behavior:'smooth'});
+    setTimeout(doWithdraw, 450);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
