@@ -24,6 +24,7 @@
       }
     })();
 </script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +47,7 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 @media(min-width:760px){.wrap{max-width:920px;padding:24px 24px 40px}}
 
 /* balance hero */
-.hero{background:#0f2e1a;color:#fff;border-radius:24px;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero{background:#0f2e1a;color:#fff;border-radius:24px;padding:18px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .hero::after{content:"$";position:absolute;right:-10px;top:-28px;font-size:170px;font-weight:800;opacity:.07;line-height:1}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
 .hero-label{font-size:13px;opacity:.85;font-weight:600}
@@ -55,26 +56,26 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 .badge-live{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25);animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-.hero-actions{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1;flex-wrap:wrap}
+.hero-actions{display:flex;gap:10px;margin-top:12px;position:relative;z-index:1;flex-wrap:wrap}
 .btn{border:0;border-radius:999px;padding:0 18px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-white{background:#fff;color:#0f2e1a}
 .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .btn-green{background:var(--green);color:#fff}
 .btn-green:disabled{opacity:.45;cursor:not-allowed}
 .btn-outline{background:var(--surface);border:1.5px solid var(--line);color:var(--text)}
-.progress-wrap{margin-top:16px;position:relative;z-index:1}
+.progress-wrap{margin-top:12px;position:relative;z-index:1}
 .progress-meta{display:flex;justify-content:space-between;font-size:12px;opacity:.9;margin-bottom:6px;font-weight:600}
 .bar{height:10px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
 .bar-fill{height:100%;background:#facc15;border-radius:999px;transition:width .6s ease}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
 .stat b{display:block;font-size:19px;line-height:1}
 .stat span{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-top:5px;line-height:1.3}
 
 /* sections */
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px}
 .section-head h2{font-size:18px;margin:0;letter-spacing:-.02em}
 .section-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
 .pill{font-size:12px;font-weight:800;background:var(--green-soft);color:var(--green-dark);padding:6px 10px;border-radius:999px;white-space:nowrap}
@@ -83,7 +84,7 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 /* ad cards */
 .ads{display:grid;gap:12px}
 @media(min-width:700px){.ads{grid-template-columns:1fr 1fr}}
-.ad-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.ad-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 2px 10px rgba(0,0,0,.03)}
 .thumb{width:64px;height:64px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;font-size:28px;position:relative;overflow:hidden}
 .thumb small{position:absolute;bottom:4px;right:5px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 5px;border-radius:6px;font-weight:700}
 .t-green{background:#dcfce7}.t-amber{background:#fef3c7}.t-blue{background:#dbeafe}.t-rose{background:#ffe4e6}.t-violet{background:#ede9fe}.t-teal{background:#ccfbf1}
@@ -128,6 +129,16 @@ button{font-family:inherit;min-height:44px;cursor:pointer}
 .methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .method{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;text-align:center;font-weight:800;font-size:12px;min-height:52px}
 .method.active{border-color:var(--green);background:var(--green-soft)}
+.wd-field{margin-top:12px}
+.wd-field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.wd-input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-family:inherit;font-size:15px;min-height:44px}
+.wd-input:focus{outline:none;border-color:var(--green)}
+.wd-breakdown{margin-top:12px;background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:13px}
+.wd-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.wd-row.fee{color:var(--red)}
+.wd-row.net{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:800;font-size:14px}
+.wd-row.net b{color:var(--green-dark)}
+@media(prefers-color-scheme:dark){.wd-row.net b{color:#4ade80}}
 
 /* history */
 .history{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -207,7 +218,7 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
         <div class="hero-balance mono" id="balance">$0.00</div>
         <div class="hero-sub">≈ <span id="balanceIdr">Rp0</span> • Siap ditarik mulai $5.00</div>
       </div>
-      <div class="badge-live"><span class="dot"></span> DEMO • Simulasi</div>
+      <div class="badge-live"><span class="dot"></span> <span id="badgeText">ADSGRAM • Iklan asli</span></div>
     </div>
     <div class="progress-wrap">
       <div class="progress-meta"><span>Menuju penarikan pertama</span><span id="withdrawPct">0%</span></div>
@@ -260,6 +271,19 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
         <button class="method" data-method="OVO">OVO</button>
         <button class="method" data-method="PayPal">PayPal</button>
       </div>
+      <div class="wd-field">
+        <label for="wdAmount">Jumlah penarikan (USD)</label>
+        <input class="wd-input mono" id="wdAmount" type="number" inputmode="decimal" min="5" step="0.01" placeholder="5.00">
+      </div>
+      <div class="wd-field">
+        <label for="wdAccount" id="wdAccountLabel">Nomor DANA tujuan</label>
+        <input class="wd-input" id="wdAccount" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="off">
+      </div>
+      <div class="wd-breakdown">
+        <div class="wd-row"><span>Jumlah ditarik</span><b class="mono" id="wdAmtOut">$0.00</b></div>
+        <div class="wd-row fee"><span>Biaya admin 10%</span><b class="mono" id="wdFeeOut">−$0.00</b></div>
+        <div class="wd-row net"><span>Diterima bersih</span><b class="mono" id="wdNetOut">$0.00</b></div>
+      </div>
       <button class="btn btn-green" id="btnWithdraw" style="width:100%;margin-top:12px">Tarik Sekarang</button>
       <p id="withdrawHint" style="margin-top:10px">Kurang $5.00 lagi untuk bisa menarik.</p>
     </article>
@@ -269,7 +293,7 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
   <div class="section-head"><div><h2>Riwayat penghasilan</h2><p>Semua hadiah yang sudah kamu kumpulkan.</p></div></div>
   <section class="history" id="history"><div class="empty">Belum ada penghasilan. Tonton iklan pertamamu di atas 👆</div></section>
 
-  <p class="note">Ini versi contoh (demo) AdsClicker: iklan yang tampil adalah tampilan contoh dan saldo dollar di halaman ini hanya berlaku selama halaman dibuka, bukan uang sungguhan yang bisa dicairkan.</p>
+  <p class="note">Iklan Standar dan Premium memakai iklan asli dari Adsgram — hadiah masuk hanya setelah iklan selesai ditonton. Kalau iklan asli sedang kosong, tampilannya memakai contoh cadangan supaya tetap bisa dimainkan. Saldo dollar di halaman ini berlaku selama halaman dibuka.</p>
 </main>
 
 <nav class="bottom-nav">
@@ -306,8 +330,8 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
 <script>
 (function(){
   var ADS = [
-    {id:'standar', emoji:'🛵', thumb:'t-green', brand:'GOJEK-STYLE • CONTOH', headline:'Ojek kilat, sampai dalam 10 menit!', sub:'Pesan sekarang, ongkir gratis untuk pengguna baru.', title:'Iklan Standar', desc:'Video pendek dari pengiklan lokal.', reward:0.02, secs:30, dur:'30 dtk', stock:20},
-    {id:'premium', emoji:'📱', thumb:'t-amber', brand:'GADGET • CONTOH', headline:'HP baru, cicilan 0% selama 12 bulan!', sub:'Layar jernih, baterai awet seharian, garansi resmi 2 tahun.', title:'Iklan Premium', desc:'Bayaran lebih besar, stok terbatas tiap hari.', reward:0.06, secs:30, dur:'30 dtk', stock:8},
+    {id:'standar', blockId:'62384', emoji:'🛵', thumb:'t-green', brand:'GOJEK-STYLE • CONTOH', headline:'Ojek kilat, sampai dalam 10 menit!', sub:'Pesan sekarang, ongkir gratis untuk pengguna baru.', title:'Iklan Standar', desc:'Iklan asli Adsgram, hadiah masuk setelah selesai ditonton.', reward:0.02, secs:30, dur:'30 dtk', stock:20},
+    {id:'premium', blockId:'62385', emoji:'📱', thumb:'t-amber', brand:'GADGET • CONTOH', headline:'HP baru, cicilan 0% selama 12 bulan!', sub:'Layar jernih, baterai awet seharian, garansi resmi 2 tahun.', title:'Iklan Premium', desc:'Iklan asli Adsgram, bayaran lebih besar, stok terbatas tiap hari.', reward:0.06, secs:30, dur:'30 dtk', stock:8},
     {id:'game', emoji:'🎮', thumb:'t-violet', brand:'GAME • CONTOH', headline:'Naik level lebih cepat di Arena Legends!', sub:'Main gratis, kumpulkan koin, dan tantang temanmu.', title:'Iklan Game', desc:'Trailer game populer minggu ini.', reward:0.04, secs:30, dur:'30 dtk', stock:15},
     {id:'makanan', emoji:'🍔', thumb:'t-rose', brand:'KULINER • CONTOH', headline:'Burger dobel keju cuma Rp19 ribu!', sub:'Berlaku hari ini di semua gerai terdekat dari lokasimu.', title:'Iklan Makanan', desc:'Promo kuliner dari restoran mitra.', reward:0.01, secs:30, dur:'30 dtk', stock:25},
     {id:'belanja', emoji:'🛍️', thumb:'t-blue', brand:'MARKETPLACE • CONTOH', headline:'Flash sale — diskon besar-besaran!', sub:'Gratis ongkir tanpa minimum belanja, cuma hari ini.', title:'Iklan Belanja', desc:'Promo marketplace terbesar bulan ini.', reward:0.03, secs:30, dur:'30 dtk', stock:12},
@@ -343,7 +367,7 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
         + '<button class="watch-btn" data-watch="'+a.id+'" '+(left<=0||state.quota<=0?'disabled':'')+'>'+(left<=0?'Habis':'▶ Tonton')+'</button></div></div></article>';
     }).join('');
     document.querySelectorAll('[data-watch]').forEach(function(b){
-      b.addEventListener('click', function(){ openPlayer(b.getAttribute('data-watch')); });
+      b.addEventListener('click', function(){ watchAd(b.getAttribute('data-watch'), b); });
     });
   }
 
@@ -369,10 +393,29 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
     $('withdrawBar').style.width = pct+'%';
     $('withdrawPct').textContent = pct+'%';
     var kurang = Math.max(0, 5-state.balance);
-    var fee = state.balance * 0.10;
-    var diterima = state.balance - fee;
-    $('withdrawHint').textContent = kurang>0 ? ('Kurang '+fmt(kurang)+' lagi untuk bisa menarik. Biaya admin 10% dipotong saat penarikan.') : ('Saldo cukup! Tarik '+fmt(state.balance)+' • Biaya admin 10%: -'+fmt(fee)+' • Kamu terima: '+fmt(diterima)+' ke '+state.method+'.');
-    $('btnWithdraw').disabled = kurang>0;
+    var amt = parseFloat(String($('wdAmount').value||'').replace(',','.')) || 0;
+    var acct = $('wdAccount').value.trim();
+    var fee = amt * 0.10;
+    var diterima = amt - fee;
+    $('wdAmtOut').textContent = fmt(amt);
+    $('wdFeeOut').textContent = '−' + fmt(fee);
+    $('wdNetOut').textContent = fmt(diterima);
+    var acctOk = state.method==='PayPal' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(acct) : acct.replace(/\D/g,'').length >= 9;
+    var amtOk = amt >= 5 && amt <= state.balance;
+    $('btnWithdraw').disabled = !(kurang<=0 && amtOk && acctOk);
+    if(kurang>0){
+      $('withdrawHint').textContent = 'Kurang '+fmt(kurang)+' lagi untuk bisa menarik. Biaya admin 10% dipotong saat penarikan.';
+    } else if(amt<=0){
+      $('withdrawHint').textContent = 'Saldo cukup! Isi jumlah penarikan (minimal $5.00) dan nomor akun tujuan.';
+    } else if(amt<5){
+      $('withdrawHint').textContent = 'Jumlah penarikan minimal $5.00.';
+    } else if(amt>state.balance){
+      $('withdrawHint').textContent = 'Jumlah melebihi saldo kamu ('+fmt(state.balance)+').';
+    } else if(!acctOk){
+      $('withdrawHint').textContent = state.method==='PayPal' ? 'Isi email PayPal tujuan yang benar.' : 'Isi nomor '+state.method+' tujuan yang benar (minimal 9 digit angka).';
+    } else {
+      $('withdrawHint').textContent = 'Siap ditarik: '+fmt(amt)+' • Biaya admin 10%: -'+fmt(fee)+' • Kamu terima: '+fmt(diterima)+' ke '+state.method+' '+acct+'.';
+    }
     $('quotaPill').textContent = 'Sisa kuota: ' + state.quota;
     var lvl = state.watched>=10?2:1;
     $('levelNum').textContent = lvl;
@@ -411,7 +454,47 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
     });
   }
 
-  /* ===== Player iklan ===== */
+  /* ===== Iklan asli Adsgram ===== */
+  var adsgramCtl = {};
+  function getAdsgramCtl(blockId){
+    if(typeof window.Adsgram === 'undefined' || !window.Adsgram || typeof window.Adsgram.init !== 'function') return null;
+    if(!adsgramCtl[blockId]){
+      try { adsgramCtl[blockId] = window.Adsgram.init({ blockId: blockId }); }
+      catch(e){ return null; }
+    }
+    return adsgramCtl[blockId];
+  }
+  if(typeof window.Adsgram === 'undefined'){ $('badgeText').textContent = 'MODE CADANGAN • Contoh'; }
+
+  function grantReward(ad){
+    state.stocks[ad.id]--; state.quota--; state.watched++; state.combo++;
+    addEarning('▶ '+ad.title, ad.reward);
+    var comboBonus = false;
+    if(state.combo % 5 === 0){ addEarning('⚡ Bonus kombo 5 iklan', 0.02); comboBonus = true; }
+    checkMissions(ad.id); render();
+    toast(comboBonus ? '⚡ Kombo! '+fmt(ad.reward)+' + bonus $0.02 masuk ke saldo' : '✅ +'+fmt(ad.reward)+' masuk ke saldo kamu!');
+  }
+
+  function watchAd(id, btn){
+    var ad = ADS.find(function(a){ return a.id===id; });
+    if(!ad) return;
+    if(ad.blockId){
+      var ctl = getAdsgramCtl(ad.blockId);
+      if(ctl && typeof ctl.show === 'function'){
+        if(btn){ btn.disabled = true; btn.textContent = '⏳ Memuat…'; }
+        ctl.show().then(function(result){
+          if(result && result.done){ grantReward(ad); }
+          else { toast('Iklan belum selesai ditonton — hadiah belum masuk.'); render(); }
+        }).catch(function(){
+          openPlayer(id);
+        });
+        return;
+      }
+    }
+    openPlayer(id);
+  }
+
+  /* ===== Player iklan (cadangan) ===== */
   var currentAd=null, timerInt=null, remaining=0;
   function openPlayer(id){
     currentAd = ADS.find(function(a){ return a.id===id; });
@@ -449,12 +532,8 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
   $('btnClaim').addEventListener('click', function(){
     if(!currentAd) return;
     var ad = currentAd;
-    state.stocks[ad.id]--; state.quota--; state.watched++; state.combo++;
-    addEarning('▶ '+ad.title, ad.reward);
-    var comboBonus = false;
-    if(state.combo % 5 === 0){ addEarning('⚡ Bonus kombo 5 iklan', 0.02); comboBonus = true; }
-    closePlayer(); checkMissions(ad.id); render();
-    toast(comboBonus ? '⚡ Kombo! '+fmt(ad.reward)+' + bonus $0.02 masuk ke saldo' : '✅ +'+fmt(ad.reward)+' masuk ke saldo kamu!');
+    closePlayer();
+    grantReward(ad);
     currentAd=null;
   });
 
@@ -465,17 +544,33 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
     toast('🎁 Bonus harian +$0.01 masuk ke saldo!');
     this.textContent='✅ Bonus Sudah Diambil';
   });
+  function syncAccountField(){
+    var isPaypal = state.method==='PayPal';
+    $('wdAccountLabel').textContent = isPaypal ? 'Email PayPal tujuan' : 'Nomor '+state.method+' tujuan';
+    var inp = $('wdAccount');
+    inp.placeholder = isPaypal ? 'nama@email.com' : '08xxxxxxxxxx';
+    inp.type = isPaypal ? 'email' : 'tel';
+    inp.inputMode = isPaypal ? 'email' : 'tel';
+  }
   document.querySelectorAll('.method').forEach(function(b){
     b.addEventListener('click', function(){
       document.querySelectorAll('.method').forEach(function(x){ x.classList.remove('active'); });
-      b.classList.add('active'); state.method=b.getAttribute('data-method'); render();
+      b.classList.add('active'); state.method=b.getAttribute('data-method'); syncAccountField(); render();
     });
   });
+  $('wdAmount').addEventListener('input', render);
+  $('wdAccount').addEventListener('input', render);
   function doWithdraw(){
     if(state.balance < 5){ toast('Saldo belum cukup — minimum penarikan $5.00. Kurang '+fmt(5-state.balance)+' lagi.'); return; }
-    var fee = state.balance * 0.10;
-    var diterima = state.balance - fee;
-    toast('✅ Penarikan '+fmt(state.balance)+' ke '+state.method+' dicatat. Biaya admin 10% ('+fmt(fee)+'), kamu terima '+fmt(diterima)+'. Ini demo, tidak ada uang sungguhan yang dikirim.');
+    var amt = parseFloat(String($('wdAmount').value||'').replace(',','.')) || 0;
+    var acct = $('wdAccount').value.trim();
+    if(amt < 5){ toast('Jumlah penarikan minimal $5.00 — isi jumlahnya dulu ya.'); return; }
+    if(amt > state.balance){ toast('Jumlah melebihi saldo kamu ('+fmt(state.balance)+').'); return; }
+    var acctOk = state.method==='PayPal' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(acct) : acct.replace(/\D/g,'').length >= 9;
+    if(!acctOk){ toast(state.method==='PayPal' ? 'Isi email PayPal tujuan yang benar dulu ya.' : 'Isi nomor '+state.method+' tujuan yang benar dulu ya.'); return; }
+    var fee = amt * 0.10;
+    var diterima = amt - fee;
+    toast('✅ Penarikan '+fmt(amt)+' ke '+state.method+' '+acct+' dicatat. Biaya admin 10% ('+fmt(fee)+'), kamu terima '+fmt(diterima)+'. Ini demo, tidak ada uang sungguhan yang dikirim.');
   }
   $('btnWithdraw').addEventListener('click', doWithdraw);
   $('btnWithdrawTop').addEventListener('click', function(){
@@ -483,6 +578,7 @@ html[data-hatch-size="small"] .widget-view .w-extra{display:none}
     setTimeout(doWithdraw, 450);
   });
 
+  syncAccountField();
   render();
 })();
 </script>
